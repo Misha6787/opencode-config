@@ -1,3 +1,9 @@
+---
+description: Create implementation plan with risk assessment
+agent: planner
+subtask: true
+---
+
 # Plan Command
 
 Create a detailed implementation plan for: $ARGUMENTS

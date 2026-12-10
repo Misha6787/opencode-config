@@ -1,3 +1,8 @@
+---
+description: Generate skills from git history analysis
+agent: build
+---
+
 # Skill Create Command
 
 Analyze git history to generate skills: $ARGUMENTS
@@ -12,24 +17,24 @@ Analyze git history to generate skills: $ARGUMENTS
 
 ### Step 1: Gather Commit Data
 
-**Важно**: анализируй только коммиты текущей ветки (относительно базовой ветки), а не последние N коммитов всей истории — иначе в анализ попадут чужие ветки и смерженный код.
+**IMPORTANT**: Analyze only the commits on the current branch (relative to the base branch), not the last N commits of the entire history — otherwise other branches and merged code will end up in the analysis.
 
 ```bash
-# Определи базовую ветку (origin/HEAD или main/master)
+# Determine the base branch (origin/HEAD or main/master)
 BASE_BRANCH=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
 BASE_BRANCH=${BASE_BRANCH:-main}
 
-# Коммиты только текущей ветки
+# Commits on the current branch only
 git log --oneline "$BASE_BRANCH"..HEAD
 
-# Коммиты по типам файлов (только текущая ветка)
+# Commits by file type (current branch only)
 git log --name-only --pretty=format: "$BASE_BRANCH"..HEAD | sort | uniq -c | sort -rn
 
-# Наиболее изменяемые файлы (только текущая ветка)
+# Most changed files (current branch only)
 git log --pretty=format: --name-only "$BASE_BRANCH"..HEAD | sort | uniq -c | sort -rn | head -20
 ```
 
-Если базовая ветка называется иначе (например, `master` или `develop`), подставь её вместо `main`.
+If the base branch is named differently (for example, `master` or `develop`), replace `main` with it.
 
 ### Step 2: Identify Patterns
 

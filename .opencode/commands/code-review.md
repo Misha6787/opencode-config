@@ -1,3 +1,9 @@
+---
+description: Review code for quality, security, and maintainability
+agent: code-reviewer
+subtask: true
+---
+
 # Code Review Command
 
 Review code changes for quality, security, and maintainability: $ARGUMENTS

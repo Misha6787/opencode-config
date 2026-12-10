@@ -1,3 +1,8 @@
+---
+description: Save verification state and progress checkpoint
+agent: build
+---
+
 # Checkpoint Command
 
 Save current verification state and create progress checkpoint: $ARGUMENTS

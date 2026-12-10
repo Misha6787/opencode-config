@@ -89,6 +89,11 @@ The reference config intentionally leaves model selection to OpenCode. Connect a
 provider and select a model in OpenCode; primary agent uses that global
 selection, and its subagents inherit the invoking primary agent's model.
 
+## Plugins
+
+- @tarquinen/opencode-dcp@latest - https://github.com/Tarquinen/opencode-dynamic-context-pruning
+- openslimedit@latest -https://github.com/ASidorenkoCode/openslimedit
+
 ## License
 
 MIT

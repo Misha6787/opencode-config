@@ -1,3 +1,8 @@
+---
+description: Run evaluation against acceptance criteria
+agent: build
+---
+
 # Eval Command
 
 Evaluate implementation against acceptance criteria: $ARGUMENTS
