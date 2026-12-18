@@ -1,7 +1,6 @@
 ---
 description: Remove dead code and consolidate duplicates
 agent: refactor-cleaner
-subtask: true
 ---
 
 # Refactor Clean Command

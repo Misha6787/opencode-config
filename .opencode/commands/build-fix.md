@@ -1,7 +1,6 @@
 ---
 description: Fix build and TypeScript errors with minimal changes
 agent: build-error-resolver
-subtask: true
 ---
 
 # Build Fix Command
